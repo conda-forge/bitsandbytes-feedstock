@@ -19,7 +19,12 @@ popd
 if [[ "${cuda_compiler_version:-None}" != "None" ]]; then
   mkdir -p build/cuda
   pushd build/cuda
-  cmake ${CMAKE_ARGS} -DCOMPUTE_BACKEND=cuda -DCOMPUTE_CAPABILITY="50;60;70;75;80;86;90;100;120" -GNinja ../..
+  # CUDA 13 dropped support for architectures older than Turing (sm75)
+  capability="75;80;86;90;100;120"
+  if [[ "${cuda_compiler_version}" == 12.* ]]; then
+    capability="50;60;70;${capability}"
+  fi
+  cmake ${CMAKE_ARGS} -DCOMPUTE_BACKEND=cuda -DCOMPUTE_CAPABILITY="${capability}" -GNinja ../..
   ninja
   popd
 fi

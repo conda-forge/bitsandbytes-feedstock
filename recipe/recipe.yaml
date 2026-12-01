@@ -3,7 +3,7 @@ schema_version: 1
 context:
   name: bitsandbytes
   version: "0.50.2"
-  build: 0
+  build: 1
 
 package:
   name: ${{ name|lower }}
@@ -33,7 +33,7 @@ requirements:
   host:
     - python
     - pip
-    - if: (cuda_compiler_version or "") is startingwith("12")
+    - if: cuda_compiler_version != "None"
       then:
         - cuda-cudart-dev
         - libcublas-dev
