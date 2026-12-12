@@ -2,8 +2,8 @@ schema_version: 1
 
 context:
   name: bitsandbytes
-  version: "0.50.2"
-  build: 1
+  version: "0.51.0"
+  build: 0
 
 package:
   name: ${{ name|lower }}
@@ -12,7 +12,7 @@ package:
 source:
   # Don't use the PyPI source tarball as this already contains compiled code.
   url: https://github.com/bitsandbytes-foundation/bitsandbytes/archive/refs/tags/${{ version }}.tar.gz
-  sha256: baecd40b01500b4f7f60a926544bbb315a2123eedbff5f72c38ba01611203385
+  sha256: 3820332b9b60128d16449a4c838502a8c0b8162c90477c579c35ed60553ec539
 
 build:
   number: ${{ build if cuda_compiler_version == "None" else build + 200 }}
